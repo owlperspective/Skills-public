@@ -1,0 +1,4 @@
+interface:
+  display_name: "Finance Sector Screener"
+  short_description: "Map a sector by industry and rank its leading stocks"
+  default_prompt: "Use $finance-sector-screener to break this sector into industries, list the largest companies in each, score them on one consistent CANSLIM-style scorecard using current data, and name the best candidate per industry with risks and data gaps."

@@ -30,6 +30,12 @@ The skill uses public filings, company investor materials, and available market 
 
 Use available current filings and market data. No paid provider, API key, account, or companion skill is required. The optional Finviz URL helper needs Python 3.10 or newer and no pip packages. It prints starting-screen URLs and does not retrieve results or place trades. Install the complete folder to include its framework and helper.
 
+## Finance Sector Screener
+
+[Finance Sector Screener](finance-sector-screener/SKILL.md) breaks one stock-market sector into its industries, lists the largest companies in each, and scores them on one consistent CANSLIM-style scorecard. It names the best candidate per industry and flags pending takeovers, one-off earnings, and missing foreign listings.
+
+Use it before the other two finance skills: it narrows a sector, then CANSLIM Screener audits setups and Investment Gem researches the finalists. Neither is required. The ranking helper needs Python 3.10 or newer and no pip packages. It reads a CSV of data you collected and makes no network requests. Scores are a custom research rubric, not a return forecast.
+
 ## Keep Agent Awake
 
 [Keep Agent Awake](keep-agent-awake/SKILL.md) prevents idle sleep during an active local task and releases its owned request when work finishes. The helper supports macOS through caffeinate, native Windows through its execution-state API, and Linux through systemd-inhibit with an accessible systemd-logind service.
@@ -48,8 +54,8 @@ Copy the complete skill folders you want into your agent's personal skills direc
 
 | Agent | Skills directory | Invoke in agent chat |
 |---|---|---|
-| [Codex CLI / IDE](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/` | `$investment-gem`, `$finance-canslim-screener`, or `$keep-agent-awake` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `/investment-gem`, `/finance-canslim-screener`, or `/keep-agent-awake` |
+| [Codex CLI / IDE](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/` | `$investment-gem`, `$finance-canslim-screener`, `$finance-sector-screener`, or `$keep-agent-awake` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `/investment-gem`, `/finance-canslim-screener`, `/finance-sector-screener`, or `/keep-agent-awake` |
 | [Cursor](https://cursor.com/docs/skills) | `~/.cursor/skills/` | Type `/` and select a skill. |
 
 On macOS/Linux, use symlinks for Codex or Claude Code to keep one maintained copy. Set the paths for your clone and agent; existing destinations, including broken links, are left untouched.
@@ -58,7 +64,7 @@ On macOS/Linux, use symlinks for Codex or Claude Code to keep one maintained cop
 skills_repo="$HOME/Projects/Skills-public"
 skills_dir="$HOME/.agents/skills" # Claude Code: "$HOME/.claude/skills"
 mkdir -p "$skills_dir"
-for skill in investment-gem finance-canslim-screener keep-agent-awake; do
+for skill in investment-gem finance-canslim-screener finance-sector-screener keep-agent-awake; do
   skill_target="$skills_dir/$skill"
   if [ ! -f "$skills_repo/$skill/SKILL.md" ]; then
     printf 'Missing source: %s\n' "$skills_repo/$skill"
@@ -78,8 +84,9 @@ Add the appropriate invocation from the table to your request, for example:
 
 - **Investment Gem:** "Research Microsoft using current filings and quotes. Explain business quality, cash generation, valuation, and risks."
 - **Finance CANSLIM Screener:** "Screen US growth stocks using current evidence. Explain CANSLIM fit, market context, setup quality, and data gaps."
+- **Finance Sector Screener:** "Screen the US healthcare sector. Show the top 5 companies per industry with scores, and name the best one in each."
 - **Keep Agent Awake:** "Keep this computer awake during the task, allow the display to sleep, and release the request when finished."
 
-For other agents, follow their skills documentation or ask them to read the chosen `SKILL.md`. Investment Gem can also be attached directly to a conversation. For CANSLIM screening, include the referenced framework as well; the Python helper is optional. Keep Agent Awake requires its Python helper and local command execution on the computer to protect; attaching its instructions alone does not prevent sleep.
+For other agents, follow their skills documentation or ask them to read the chosen `SKILL.md`. Investment Gem can also be attached directly to a conversation. For CANSLIM screening, include the referenced framework as well; the Python helper is optional. Finance Sector Screener needs its Python helper for scoring. Keep Agent Awake requires its Python helper and local command execution on the computer to protect; attaching its instructions alone does not prevent sleep.
 
 Investment Gem contains no personal portfolio or watchlist data, private service endpoints, database-saving workflow, custom DCF rules, or FMP integration. Research is returned in the conversation unless another output is requested.
